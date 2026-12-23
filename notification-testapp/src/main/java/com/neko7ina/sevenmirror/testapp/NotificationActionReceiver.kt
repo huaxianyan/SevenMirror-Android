@@ -1,4 +1,4 @@
-package com.neko7ina.sevenmirror.fixture
+package com.neko7ina.sevenmirror.testapp
 
 import android.app.RemoteInput
 import android.content.BroadcastReceiver
@@ -8,17 +8,17 @@ import android.content.Intent
 class NotificationActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
-            FixtureNotifications.ACTION_COMPLETE -> FixtureNotifications.recordAction(
+            TestNotifications.ACTION_COMPLETE -> TestNotifications.recordAction(
                 context,
-                intent.getIntExtra(FixtureNotifications.EXTRA_ACTION_GENERATION, -1),
+                intent.getIntExtra(TestNotifications.EXTRA_ACTION_GENERATION, -1),
             )
 
-            FixtureNotifications.ACTION_REPLY -> {
+            TestNotifications.ACTION_REPLY -> {
                 val reply = RemoteInput.getResultsFromIntent(intent)
-                    ?.getCharSequence(FixtureNotifications.REMOTE_INPUT_KEY)
+                    ?.getCharSequence(TestNotifications.REMOTE_INPUT_KEY)
                     ?.toString()
                     .orEmpty()
-                FixtureNotifications.recordReply(context, reply)
+                TestNotifications.recordReply(context, reply)
             }
         }
     }

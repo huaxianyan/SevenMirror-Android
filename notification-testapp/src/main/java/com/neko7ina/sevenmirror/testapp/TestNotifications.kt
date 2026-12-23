@@ -1,4 +1,4 @@
-package com.neko7ina.sevenmirror.fixture
+package com.neko7ina.sevenmirror.testapp
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -14,9 +14,9 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.Icon
 
-object FixtureNotifications {
-    const val ACTION_COMPLETE = "com.neko7ina.sevenmirror.fixture.action.COMPLETE"
-    const val ACTION_REPLY = "com.neko7ina.sevenmirror.fixture.action.REPLY"
+object TestNotifications {
+    const val ACTION_COMPLETE = "com.neko7ina.sevenmirror.testapp.action.COMPLETE"
+    const val ACTION_REPLY = "com.neko7ina.sevenmirror.testapp.action.REPLY"
     const val EXTRA_ACTION_GENERATION = "action_generation"
     const val REMOTE_INPUT_KEY = "fixture_reply"
 
@@ -66,7 +66,7 @@ object FixtureNotifications {
         notificationManager.notify(
             GROUP_SUMMARY_ID,
             Notification.Builder(context, DEFAULT_CHANNEL)
-                .setSmallIcon(R.drawable.ic_fixture)
+                .setSmallIcon(R.drawable.ic_test)
                 .setContentTitle(context.getString(R.string.group_summary))
                 .setContentText(context.getString(R.string.notification_body))
                 .setGroup(GROUP_KEY)
@@ -104,7 +104,7 @@ object FixtureNotifications {
         manager(context).notify(
             SILENT_ID,
             Notification.Builder(context, SILENT_CHANNEL)
-                .setSmallIcon(R.drawable.ic_fixture)
+                .setSmallIcon(R.drawable.ic_test)
                 .setContentTitle(context.getString(R.string.silent_title))
                 .setContentText(context.getString(R.string.notification_body))
                 .build(),
@@ -117,7 +117,7 @@ object FixtureNotifications {
         manager(context).notify(
             ONGOING_ID,
             Notification.Builder(context, ONGOING_CHANNEL)
-                .setSmallIcon(R.drawable.ic_fixture)
+                .setSmallIcon(R.drawable.ic_test)
                 .setContentTitle(context.getString(R.string.ongoing_title))
                 .setContentText(context.getString(R.string.notification_body))
                 .setOngoing(true)
@@ -135,7 +135,7 @@ object FixtureNotifications {
     fun postNoClear(context: Context) {
         ensureChannels(context)
         val notification = Notification.Builder(context, NO_CLEAR_CHANNEL)
-            .setSmallIcon(R.drawable.ic_fixture)
+            .setSmallIcon(R.drawable.ic_test)
             .setContentTitle(context.getString(R.string.no_clear_title))
             .setContentText(context.getString(R.string.notification_body))
             .build()
@@ -202,7 +202,7 @@ object FixtureNotifications {
         val style = Notification.MessagingStyle(sender)
             .addMessage(Notification.MessagingStyle.Message(body, System.currentTimeMillis(), sender))
         val notification = Notification.Builder(context, DEFAULT_CHANNEL)
-            .setSmallIcon(R.drawable.ic_fixture)
+            .setSmallIcon(R.drawable.ic_test)
             .setLargeIcon(avatar())
             .setContentTitle(title)
             .setContentText(body)
@@ -220,7 +220,7 @@ object FixtureNotifications {
 
     private fun basicNotification(context: Context, title: String): Notification.Builder =
         Notification.Builder(context, DEFAULT_CHANNEL)
-            .setSmallIcon(R.drawable.ic_fixture)
+            .setSmallIcon(R.drawable.ic_test)
             .setContentTitle(title)
             .setContentText(context.getString(R.string.notification_body))
 

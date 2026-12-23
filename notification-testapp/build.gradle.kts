@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.neko7ina.sevenmirror.fixture"
+    namespace = "com.neko7ina.sevenmirror.testapp"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.neko7ina.sevenmirror.fixture"
+        applicationId = "com.neko7ina.sevenmirror.testapp"
         minSdk = 29
         targetSdk = 35
         versionCode = 1

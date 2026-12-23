@@ -1,4 +1,4 @@
-package com.neko7ina.sevenmirror.fixture
+package com.neko7ina.sevenmirror.testapp
 
 import android.Manifest
 import android.app.Activity
@@ -38,22 +38,22 @@ class MainActivity : Activity() {
             setPadding(0, 0, 0, 16.dp)
         }
         content.addView(resultView, matchWidth())
-        content.addAction(R.string.post_notification) { FixtureNotifications.post(this) }
+        content.addAction(R.string.post_notification) { TestNotifications.post(this) }
         content.addAction(R.string.repeat_notification) {
-            FixtureNotifications.repeatWithoutVisibleChanges(this)
+            TestNotifications.repeatWithoutVisibleChanges(this)
         }
-        content.addAction(R.string.update_notification) { FixtureNotifications.update(this) }
-        content.addAction(R.string.remove_notification) { FixtureNotifications.remove(this) }
-        content.addAction(R.string.post_group) { FixtureNotifications.postGroup(this) }
+        content.addAction(R.string.update_notification) { TestNotifications.update(this) }
+        content.addAction(R.string.remove_notification) { TestNotifications.remove(this) }
+        content.addAction(R.string.post_group) { TestNotifications.postGroup(this) }
         content.addAction(R.string.remove_group_children) {
-            FixtureNotifications.removeGroupChildren(this)
+            TestNotifications.removeGroupChildren(this)
         }
-        content.addAction(R.string.post_silent) { FixtureNotifications.postSilent(this) }
-        content.addAction(R.string.post_ongoing) { FixtureNotifications.postOngoing(this) }
-        content.addAction(R.string.post_no_clear) { FixtureNotifications.postNoClear(this) }
+        content.addAction(R.string.post_silent) { TestNotifications.postSilent(this) }
+        content.addAction(R.string.post_ongoing) { TestNotifications.postOngoing(this) }
+        content.addAction(R.string.post_no_clear) { TestNotifications.postNoClear(this) }
         content.addAction(R.string.clear_all, requiresPermission = false) {
             DelayedNotificationReceiver.cancel(this)
-            FixtureNotifications.clearAll(this)
+            TestNotifications.clearAll(this)
         }
         content.addView(TextView(this).apply {
             text = getString(R.string.delayed_description, DelayedNotificationReceiver.STEP_DELAY_SECONDS)
@@ -99,7 +99,7 @@ class MainActivity : Activity() {
     private fun renderResult() {
         resultView.text = getString(
             R.string.last_result,
-            FixtureNotifications.lastResult(this),
+            TestNotifications.lastResult(this),
         )
         delayedHistoryView.text = DelayedNotificationReceiver.history(this)
     }

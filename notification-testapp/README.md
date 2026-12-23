@@ -1,12 +1,12 @@
 # Third-party notification fixture
 
-`notification-fixture` is a development-only Android application used for repeatable SevenMirror end-to-end acceptance. Its application ID is `com.neko7ina.sevenmirror.fixture`; it runs in a separate process and does not depend on any SevenMirror module.
+`notification-testapp` is a development-only Android application used for repeatable SevenMirror end-to-end acceptance. Its application ID is `com.neko7ina.sevenmirror.testapp`; it runs in a separate process and does not depend on any SevenMirror module.
 
 Build and install it with:
 
 ```powershell
-.\gradlew.bat :notification-fixture:assembleDebug
-adb install -r notification-fixture\build\outputs\apk\debug\notification-fixture-debug.apk
+.\gradlew.bat :notification-testapp:assembleDebug
+adb install -r notification-testapp\build\outputs\apk\debug\notification-testapp-debug.apk
 ```
 
 The fixture can publish, repeat, update, and remove one notification; publish grouped, silent, and ongoing notifications; and expose ordinary-action and `RemoteInput` reply results in its own UI. The normal notification includes deterministic app icon, avatar, and picture content.

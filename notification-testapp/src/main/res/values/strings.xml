@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Notification Fixture</string>
+    <string name="app_name">Notification Test</string>
     <string name="screen_title">Third-party notification fixture</string>
     <string name="screen_description">Creates controlled Android notifications for SevenMirror end-to-end acceptance.</string>
     <string name="permission_required">Allow notifications before publishing fixtures.</string>

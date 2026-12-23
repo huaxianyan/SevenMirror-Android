@@ -1,4 +1,4 @@
-package com.neko7ina.sevenmirror.fixture
+package com.neko7ina.sevenmirror.testapp
 
 import android.app.AlarmManager
 import android.app.NotificationManager
@@ -38,9 +38,9 @@ class DelayedNotificationReceiver : BroadcastReceiver() {
     }
 
     private enum class Step(val result: Int, val execute: (Context) -> Unit) {
-        POST(R.string.result_posted, FixtureNotifications::post),
-        UPDATE(R.string.delayed_updated, FixtureNotifications::update),
-        REMOVE(R.string.result_removed, FixtureNotifications::remove),
+        POST(R.string.result_posted, TestNotifications::post),
+        UPDATE(R.string.delayed_updated, TestNotifications::update),
+        REMOVE(R.string.result_removed, TestNotifications::remove),
     }
 
     companion object {
